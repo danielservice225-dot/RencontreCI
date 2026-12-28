@@ -15,6 +15,7 @@ function authError(error: { message: string }) {
   if (/user already registered/i.test(message)) return "Cette adresse email possède déjà un compte.";
   if (/email not confirmed/i.test(message)) return "Confirme ton adresse email avant de te connecter.";
   if (/password should be at least/i.test(message)) return "Le mot de passe doit contenir au moins 8 caractères.";
+  if (/token has expired or is invalid|otp_expired/i.test(message)) return "Ce code est expiré ou incorrect. Demande un nouveau code.";
   return message;
 }
 
@@ -42,6 +43,25 @@ export async function connecter(fields: Champs): Promise<void> {
   const { error } = await supabase.auth.signInWithPassword({
     email: required(fields.email, "email").toLowerCase(),
     password: required(fields.motdepasse, "mot de passe"),
+  });
+  if (error) throw new Error(authError(error));
+}
+
+export async function envoyerOtpEmail(fields: Champs): Promise<void> {
+  const supabase = createClient();
+  const { error } = await supabase.auth.signInWithOtp({
+    email: required(fields.email, "email").toLowerCase(),
+    options: { shouldCreateUser: false },
+  });
+  if (error) throw new Error(authError(error));
+}
+
+export async function verifierOtpEmail(fields: Champs): Promise<void> {
+  const supabase = createClient();
+  const { error } = await supabase.auth.verifyOtp({
+    email: required(fields.email, "email").toLowerCase(),
+    token: required(fields.code, "code de vérification"),
+    type: "email",
   });
   if (error) throw new Error(authError(error));
 }

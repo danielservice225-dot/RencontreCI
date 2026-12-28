@@ -15,7 +15,7 @@ export default function Home(){return <>
    <div className="mt-8"><Button href="/register" variant="gold">Créer mon compte</Button></div>
   </div>
   <div className="w-full">
-   <Image src="/con.webp" alt="Illustration de rencontres authentiques pour Rencontre CI" width={1344} height={756} priority className="h-auto w-full rounded-3xl object-cover shadow-xl" />
+   <Image src="/con.png" alt="Illustration de rencontres authentiques pour Rencontre CI" width={1344} height={756} priority className="h-auto w-full rounded-3xl object-cover shadow-xl" />
   </div>
  </div></header>
 <main>

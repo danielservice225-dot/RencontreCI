@@ -33,7 +33,7 @@ export function AuthForm({ action, champs, bouton }: { action: keyof typeof auth
         router.refresh();
         return;
       }
-      if (action === "verifierOtp") {
+      if (action === "verifierOtp" || action === "verifierOtpEmail") {
         router.replace("/discover");
         router.refresh();
         return;
@@ -43,7 +43,7 @@ export function AuthForm({ action, champs, bouton }: { action: keyof typeof auth
         router.refresh();
         return;
       }
-      if (action === "inscrireTelephone") {
+      if (action === "envoyerOtpEmail") {\n        const params = new URLSearchParams({ email: d.email });\n        router.push(`/login/email-otp/verify?${params.toString()}`);\n        return;\n      }\n      if (action === "inscrireTelephone") {
         const params = new URLSearchParams({ phone: d.telephone });
         router.push(`/register/phone/verify?${params.toString()}`);
         return;

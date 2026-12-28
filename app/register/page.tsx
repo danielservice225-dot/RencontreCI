@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { Page } from "@/components/Page";
+import { AuthForm } from "@/components/AuthForm";
+export default function P(){return <Page titre="Créer mon compte"><AuthForm action="inscrire" bouton="Créer mon compte" champs={[{"name":"email","label":"Adresse email","type":"email","auto":"email"},{"name":"telephone","label":"Numéro de téléphone","type":"tel","auto":"tel"},{"name":"naissance","label":"Date de naissance","type":"date","auto":"bday"},{"name":"motdepasse","label":"Mot de passe (8 caractères minimum)","type":"password","auto":"new-password","min":8},{"name":"conditions","label":"J’accepte les conditions générales","type":"checkbox"}]}/><p><Link className="underline" href="/register/phone">S’inscrire avec un numéro de téléphone</Link></p><p><Link className="underline" href="/terms">Lire les conditions générales</Link></p></Page>}

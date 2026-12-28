@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@theme{--color-prune:#171426;--color-bordeaux:#8C315C;--color-rose:#D7A5B9;--color-or:#D6B779;--color-ivoire:#FAF8FA;
+--font-titre:"Fraunces",Georgia,serif;--font-texte:"Figtree",system-ui,sans-serif}
+body{background:var(--color-ivoire);color:var(--color-prune);font-family:var(--font-texte);line-height:1.6}
+h1,h2{font-family:var(--font-titre);line-height:1.15;text-wrap:balance}
+:focus-visible{outline:3px solid var(--color-or);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

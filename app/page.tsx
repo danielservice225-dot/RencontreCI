@@ -20,7 +20,7 @@ export default function Home(){return <>
   <ul className="mt-6">{passes.map(([n,p])=><li key={n} className="flex justify-between gap-4 py-3 text-lg"><span>{n}</span><strong>{p}</strong></li>)}</ul></div></section>
  <section id="faq" className={`${box} grid items-center gap-10 py-20 md:grid-cols-2`}>
   <div>
-   <Image src="/ajoute.svg" alt="Illustration de la section Questions fréquentes de Rencontre CI" width={1344} height={756} loading="lazy" className="h-auto w-full rounded-2xl object-cover shadow-md" />
+   <Image src="/ajoute.webp" alt="Illustration de la section Questions fréquentes de Rencontre CI" width={1344} height={756} loading="lazy" className="h-auto w-full rounded-2xl object-cover shadow-md" />
   </div>
   <div>
    <h2 className="text-3xl">Questions fréquentes</h2>

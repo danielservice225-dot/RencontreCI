@@ -33,6 +33,11 @@ export function AuthForm({ action, champs, bouton }: { action: keyof typeof auth
         router.refresh();
         return;
       }
+      if (action === "verifierOtp") {
+        router.replace("/discover");
+        router.refresh();
+        return;
+      }
       if (action === "nouveauMotDePasse") {
         router.replace("/login?password=updated");
         router.refresh();
@@ -59,7 +64,7 @@ export function AuthForm({ action, champs, bouton }: { action: keyof typeof auth
         className={champ.type === "checkbox" ? "ml-3 size-5 align-middle" : "mt-1 block min-h-12 w-full rounded-xl bg-white px-4 font-normal shadow-sm"} />
     </label>)}
     {msg && <p role="alert" className="text-bordeaux">{msg}</p>}
-    {success && <p role="status" className="text-green-700">Demande envoyée. Vérifie ta boîte mail et confirme ton adresse pour activer ton compte.</p>}
+    {success && <p role="status" className="text-green-700">{action === "reinitialiser" ? "Si cette adresse existe, un lien de réinitialisation vient d’être envoyé." : action === "inscrire" ? "Inscription enregistrée. Vérifie ta boîte mail et confirme ton adresse pour activer ton compte." : "Code vérifié avec succès."}</p> }
     <button disabled={busy} className="min-h-12 w-full rounded-full bg-bordeaux font-semibold text-white disabled:opacity-50">{busy ? "Patiente..." : bouton}</button>
   </form>;
 }

@@ -43,7 +43,12 @@ export function AuthForm({ action, champs, bouton }: { action: keyof typeof auth
         router.refresh();
         return;
       }
-      if (action === "envoyerOtpEmail") {\n        const params = new URLSearchParams({ email: d.email });\n        router.push(`/login/email-otp/verify?${params.toString()}`);\n        return;\n      }\n      if (action === "inscrireTelephone") {
+      if (action === "envoyerOtpEmail") {
+        const params = new URLSearchParams({ email: d.email });
+        router.push(`/login/email-otp/verify?${params.toString()}`);
+        return;
+      }
+      if (action === "inscrireTelephone") {
         const params = new URLSearchParams({ phone: d.telephone });
         router.push(`/register/phone/verify?${params.toString()}`);
         return;

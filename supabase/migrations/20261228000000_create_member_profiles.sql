@@ -9,10 +9,13 @@ create table if not exists public.profiles (
 
 alter table public.profiles enable row level security;
 
+drop policy if exists "Members can read own profile" on public.profiles;
 create policy "Members can read own profile" on public.profiles
   for select to authenticated using ((select auth.uid()) = id);
+drop policy if exists "Members can create own profile" on public.profiles;
 create policy "Members can create own profile" on public.profiles
   for insert to authenticated with check ((select auth.uid()) = id);
+drop policy if exists "Members can update own profile" on public.profiles;
 create policy "Members can update own profile" on public.profiles
   for update to authenticated using ((select auth.uid()) = id)
   with check ((select auth.uid()) = id);

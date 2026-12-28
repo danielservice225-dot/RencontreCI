@@ -4,12 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import { LogoutButton } from "@/components/LogoutButton";
 
 export default async function L({ children }: { children: React.ReactNode }) {
-  let supabase;
-  try {
-    supabase = await createClient();
-  } catch {
-    redirect("/login?error=configuration");
-  }
+  const supabase = await createClient().catch(() => null);
+  if (!supabase) redirect("/login?error=configuration");
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user) redirect("/login");
 

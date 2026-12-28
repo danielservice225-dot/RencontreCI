@@ -6,7 +6,7 @@ const faq=[["Qui peut s’inscrire ?","Les personnes majeures, à partir de 18 a
 const box="mx-auto max-w-5xl px-5";
 export default function Home(){return <>
 <header className="bg-prune text-ivoire">
- <nav className={`${box} flex flex-wrap items-center justify-between gap-3 py-4`}><strong className="tracking-wide">RENCONTRE CI</strong>
+ <nav className={`${box} flex flex-wrap items-center justify-between gap-3 py-4`}><a href="/" aria-label="Rencontre CI — accueil" className="inline-flex items-center gap-3 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose"><Image src="/icon-192.png" alt="Logo Rencontre CI" width={44} height={44} priority className="h-11 w-11 rounded-xl object-contain shadow-md" /><strong className="tracking-wide">RENCONTRE CI</strong></a>
   <div className="flex gap-5"><a href="#confiance">Confiance</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a></div></nav>
  <div className={`${box} grid items-center gap-12 py-14 sm:py-20 md:grid-cols-2`}>
   <div>

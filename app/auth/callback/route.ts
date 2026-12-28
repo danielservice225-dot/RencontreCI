@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
   const requestedNext = searchParams.get("next") ?? "/discover";
   const next = requestedNext.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/discover";
 
-  if (!code) return NextResponse.redirect(new URL("/login?error=confirmation", origin));
+  if (!code) return NextResponse.redirect(new URL("/login?error=oauth", origin));
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -18,14 +18,26 @@ export async function GET(request: NextRequest) {
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (cookiesToSet) => {
-        cookiesToSet.forEach(({ name, value, options }) => {
-          response.cookies.set(name, value, options);
-        });
+        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
       },
     },
   });
 
-  const { error } = await supabase.auth.exchangeCodeForSession(code);
-  if (error) return NextResponse.redirect(new URL("/login?error=confirmation", origin));
+  const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
+  if (exchangeError) return NextResponse.redirect(new URL("/login?error=oauth", origin));
+
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  if (userError || !user) return NextResponse.redirect(new URL("/login?error=session", origin));
+
+  const metadata = user.user_metadata ?? {};
+  const { error: profileError } = await supabase.from("profiles").upsert({
+    id: user.id,
+    email: user.email ?? null,
+    full_name: metadata.full_name ?? metadata.name ?? null,
+    avatar_url: metadata.avatar_url ?? metadata.picture ?? null,
+    updated_at: new Date().toISOString(),
+  }, { onConflict: "id" });
+
+  if (profileError) return NextResponse.redirect(new URL("/login?error=profile", origin));
   return response;
 }

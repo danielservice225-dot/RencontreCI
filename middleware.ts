@@ -40,7 +40,7 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  const { data: { claims }, error } = await supabase.auth.getClaims();
+  const { data: claims, error } = await supabase.auth.getClaims();
   if (isProtected && (error || !claims?.sub)) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("next", pathname + request.nextUrl.search);

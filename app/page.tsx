@@ -8,12 +8,16 @@ export default function Home(){return <>
 <header className="bg-prune text-ivoire">
  <nav className={`${box} flex flex-wrap items-center justify-between gap-3 py-4`}><strong className="tracking-wide">RENCONTRE CI</strong>
   <div className="flex gap-5"><a href="#confiance">Confiance</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a></div></nav>
- <div className={`${box} py-20 sm:py-32`}>
-  <h1 className="max-w-2xl text-4xl sm:text-6xl">Des rencontres authentiques, en toute confiance.</h1>
-  <p className="mt-5 max-w-lg text-rose">Pour des personnes majeures qui cherchent une relation sincère, d’abord à Abidjan.</p>
-  <div className="mt-8"><Button href="/register" variant="gold">Créer mon compte</Button></div>
- </div>
-</header>
+ <div className={`${box} grid items-center gap-12 py-14 sm:py-20 md:grid-cols-2`}>
+  <div>
+   <h1 className="max-w-2xl text-4xl sm:text-6xl">Des rencontres authentiques, en toute confiance.</h1>
+   <p className="mt-5 max-w-lg text-rose">Pour des personnes majeures qui cherchent une relation sincère, d’abord à Abidjan.</p>
+   <div className="mt-8"><Button href="/register" variant="gold">Créer mon compte</Button></div>
+  </div>
+  <div className="w-full">
+   <Image src="/con.webp" alt="Illustration de rencontres authentiques pour Rencontre CI" width={1344} height={756} priority className="h-auto w-full rounded-3xl object-cover shadow-xl" />
+  </div>
+ </div></header>
 <main>
  <section id="confiance" className={`${box} grid gap-10 py-20 md:grid-cols-3`}>{atouts.map(([t,d])=><div key={t}><h2 className="text-2xl text-bordeaux">{t}</h2><p className="mt-3">{d}</p></div>)}</section>
  <section id="tarifs" className="bg-rose/20 py-20"><div className={box}><h2 className="text-3xl">Abonnements prévus</h2>
